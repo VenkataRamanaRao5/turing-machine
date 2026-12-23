@@ -33,8 +33,7 @@ examples.set("0^n1^n", {
         e;Y;e;Y,R
         e;B;f;B,R`,
     varibles: `;`
-    }
-)
+})
 
 examples.set("move right", {
     machType: 1,
@@ -42,8 +41,7 @@ examples.set("move right", {
     transitions:
         `q0;X;q0;R`,
     varibles: `X;0,1`
-}
-)
+})
 
 examples.set("collatz", {
     machType: 1,
@@ -71,6 +69,45 @@ examples.set("collatz", {
     varibles: 
         `X;0, 1
         E;0, B`
-}
-)
+})
+
+examples.set("ww | w ∈ {0, 1}*", {
+    machType: 1,
+    noOfCanvases: 1,
+    transitions:
+        `start;X;even;X
+        odd;X;even;R
+        odd;B;stop;❌
+        even;X;odd;R
+        even;B;shiftR;L
+        shiftR;X;left;B, R, X, L, L
+        left;X;left;L
+        left;B;shiftL;R
+        shiftL;X;right;B, L, X, R, R
+        right;X;right;R
+        right;B;shiftR;L
+        shiftR;B;shift;L
+        shift;X;shift;L
+        shift;B;compare;R
+        compare;0;saw0;0️⃣, R
+        compare;1;saw1;1️⃣, R
+        saw0;X;saw0;R
+        saw1;X;saw1;R
+        saw0;B;verify0;R
+        saw1;B;verify1;R
+        verify0;B;verify0;R
+        verify1;B;verify1;R
+        verify0;0;shiftT;B, L
+        verify1;1;shiftT;B, L
+        verify0;1;stop;❌
+        verify1;0;stop;❌
+        shiftT;nonE;shiftT;L
+        shiftT;emoji;compare;R
+        compare;B;done;👍🏻`,
+    varibles: 
+        `X;0, 1
+        nonE;0, 1, B
+        emoji;0️⃣, 1️⃣`
+})
+
 export default examples;
